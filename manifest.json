@@ -1,0 +1,12 @@
+{
+  "name": "SYSTEM PRL 1970–1989",
+  "short_name": "SYSTEM PRL",
+  "description": "Edukacyjna aplikacja historyczna o Polsce w latach 1970–1989.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5efdf",
+  "theme_color": "#922f2d"
+}

@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --red:#922f2d;--red-dark:#702321;--cream:#f4eddd;--paper:#fffaf0;
+  --ink:#292923;--muted:#817766;--line:#ded3bf;--dark:#242521;
+  --gold:#b79a65;--green:#55765d;--shadow:0 12px 35px rgba(48,38,28,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#242521,#3a3028)}
+.auth-card{width:min(440px,100%);background:var(--paper);padding:38px;border-top:5px solid var(--red);box-shadow:0 25px 70px #0005}
+.brand-mark{width:60px;height:60px;display:grid;place-items:center;background:var(--red);color:white;font-family:Georgia,serif;font-size:21px;font-weight:bold}
+.auth-card h1{font:700 34px 'Libre Baskerville',serif;margin:8px 0}
+.eyebrow{font:500 10px 'DM Mono',monospace;letter-spacing:1.6px;color:var(--red);text-transform:uppercase}
+.auth-intro,.auth-note,.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.auth-tabs{display:flex;border-bottom:1px solid var(--line);margin:25px 0}
+.auth-tab{flex:1;background:none;border:0;padding:13px;color:var(--muted);font-weight:700}
+.auth-tab.active{color:var(--red);border-bottom:3px solid var(--red)}
+.auth-form{display:grid;gap:10px}
+label{font-size:11px;font-weight:800;color:#655b4c;margin-top:8px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fffdf7;color:var(--ink);outline:none;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.primary-btn,.outline-btn,.danger-btn{padding:13px 17px;border:0;font:500 11px 'DM Mono',monospace;letter-spacing:.8px}
+.primary-btn{background:var(--red);color:white;margin-top:12px}
+.primary-btn:hover{background:var(--red-dark)}
+.outline-btn{background:transparent;border:1px solid var(--red);color:var(--red);margin-top:12px}
+.danger-btn{background:#f3e4df;color:#8a302b;margin-top:22px}
+.message{font-size:12px;color:var(--red);min-height:18px}
+.app{min-height:100vh}
+.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:var(--dark);color:#eee5d1;padding:25px 17px;display:flex;flex-direction:column;z-index:10;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 25px;border-bottom:1px solid #ffffff20}
+.brand-icon{width:42px;height:42px;background:var(--red);display:grid;place-items:center;font:700 15px Georgia}
+.brand strong{display:block;font:700 13px 'Libre Baskerville',serif}
+.brand small{display:block;color:#b8ad9a;font:10px 'DM Mono',monospace;margin-top:5px}
+.sidebar-user{display:flex;align-items:center;gap:11px;padding:20px 8px}
+.sidebar-user strong{display:block;font-size:12px}
+.sidebar-user small{display:block;color:#b8ad9a;font-size:10px;margin-top:4px}
+.avatar{width:37px;height:37px;border-radius:50%;background:#a18b68;color:white;display:grid;place-items:center;font:700 17px Georgia;flex-shrink:0}
+.nav-label{font:10px 'DM Mono',monospace;color:#9e917d;letter-spacing:1.3px;margin:17px 8px 8px}
+.nav-link{border:0;background:transparent;color:#cfc5b2;text-align:left;padding:12px 10px;font-size:13px;display:flex;gap:12px;align-items:center;border-left:3px solid transparent}
+.nav-link span{font-size:11px}
+.nav-link:hover,.nav-link.active{background:#ffffff0d;color:#fff;border-left-color:#c45a4d}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.logout-btn{width:100%;background:#ffffff0d;border:1px solid #ffffff22;color:#e8d9c2;padding:12px;text-align:left;font-size:11px}
+.main-content{margin-left:250px;padding:0 35px 60px;max-width:1600px}
+.topbar{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:30px}
+.topbar h2{font:700 21px 'Libre Baskerville',serif;margin:4px 0}
+.topbar-date{font:11px 'DM Mono',monospace;color:var(--muted)}
+.mobile-menu{display:none;background:none;border:0;font-size:22px}
+.page{display:none}.page.active{display:block}
+.hero-panel{background:var(--dark);color:#f5eddd;padding:35px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid var(--red)}
+.hero-panel h1{font:700 30px 'Libre Baskerville',serif;margin:10px 0}
+.hero-panel p:not(.eyebrow){color:#c7bca9;font-size:12px}
+.hero-stamp{border:1px solid #b69a68;color:#cbb78f;padding:17px;text-align:center;font:11px 'DM Mono',monospace;line-height:1.8;transform:rotate(5deg)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.stat-card,.panel{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat-card{padding:20px}
+.stat-card span{display:block;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:1px}
+.stat-card strong{display:block;font:700 23px 'Libre Baskerville',serif;color:var(--red);margin:12px 0 6px;overflow-wrap:anywhere}
+.stat-card small{color:var(--muted);font-size:10px}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{padding:25px;margin-bottom:20px}
+.panel h3{font:700 18px 'Libre Baskerville',serif;margin:7px 0 14px}
+.panel-heading{display:flex;justify-content:space-between}
+.data-list{margin-top:15px}
+.data-list>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}
+.data-list span{color:var(--muted)}
+.data-list strong{text-align:right;overflow-wrap:anywhere}
+.section-intro{margin:8px 0 25px}
+.section-intro h2{font:700 27px 'Libre Baskerville',serif;margin:7px 0}
+.section-intro p:last-child{font-size:12px;color:var(--muted)}
+.profile-layout{display:grid;grid-template-columns: minmax(240px,.8fr) 1.2fr;gap:20px}
+.profile-card{text-align:center}
+.avatar.big{width:76px;height:76px;margin:0 auto 15px;font-size:30px}
+.profile-card h2{font:700 22px 'Libre Baskerville',serif}
+.rank-label{color:var(--red);font:11px 'DM Mono',monospace}
+.progress-area{margin-top:25px}
+.progress-head{display:flex;justify-content:space-between;font-size:11px}
+.progress-track{height:8px;background:#e6ddcc;margin:12px 0;overflow:hidden}
+.progress-track div{height:100%;width:0;background:var(--red);transition:width .3s}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;text-align:left}
+th{font:10px 'DM Mono',monospace;color:var(--red);padding:13px;border-bottom:1px solid var(--line)}
+td{padding:13px;font-size:11px;border-bottom:1px solid var(--line)}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.info-card{background:var(--paper);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}
+.info-card h3{font:700 16px 'Libre Baskerville',serif;margin:8px 0}
+.info-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.info-card .card-tag{font:10px 'DM Mono',monospace;color:var(--red)}
+.rank-list{margin-top:20px}
+.rank-row{display:flex;justify-content:space-between;padding:15px;border-bottom:1px solid var(--line);font-size:12px}
+.rank-row.current{background:#f1e5d1;border-left:3px solid var(--red)}
+.timeline{border-left:2px solid #bba985;margin-left:12px;padding-left:25px}
+.timeline-item{position:relative;background:var(--paper);border:1px solid var(--line);padding:18px 22px;margin-bottom:15px}
+.timeline-item:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--red);left:-32px;top:23px}
+.timeline-item strong{font:700 17px 'Libre Baskerville',serif;color:var(--red)}
+.timeline-item h3{font-size:14px;margin:8px 0}
+.timeline-item p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.person-card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.person-card img{width:100%;height:230px;object-fit:cover;object-position:top;background:#ddd2bd;display:block;filter:grayscale(100%)}
+.person-card-body{padding:17px}
+.person-card h3{font:700 16px 'Libre Baskerville',serif;margin:0 0 8px}
+.person-card p{font-size:11px;color:var(--muted);line-height:1.7;min-height:55px}
+.person-card button{background:none;border:0;color:var(--red);font:11px 'DM Mono',monospace;padding:7px 0}
+.quiz-panel{border-top:4px solid var(--red)}
+.quiz-answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.quiz-answer{padding:13px;border:1px solid var(--line);background:#fffdf7;font-size:11px}
+.quiz-answer:hover{border-color:var(--red)}
+.quiz-answer.correct{background:#e2eddf;border-color:#55765d}
+.quiz-answer.wrong{background:#f2e0dc;border-color:#922f2d}
+.quiz-feedback{font-size:12px;min-height:20px}
+.archive-note{background:var(--dark);color:#f3ead8}
+.archive-note p{font-size:12px;line-height:1.9;color:#c9beaa}
+.archive-note .eyebrow{color:#d2a9a0}
+.achievement-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.achievement-summary strong{font:700 24px 'Libre Baskerville',serif;color:var(--red)}
+.achievement-summary span{font-size:11px;color:var(--muted);margin-right:20px}
+.achievement-card.locked{opacity:.5}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px}
+.modal-backdrop{position:absolute;inset:0;background:#171713c9}
+.modal-box{position:relative;width:min(600px,100%);max-height:85vh;overflow:auto;background:var(--paper);padding:30px;z-index:1}
+.modal-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px;color:var(--red)}
+.modal-box h2{font:700 24px 'Libre Baskerville',serif}
+.modal-box p{font-size:12px;line-height:1.9;color:var(--muted)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:white;padding:14px 20px;font-size:12px;z-index:50;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.message.success{color:var(--green)}
+@media(max-width:1050px){
+  .sidebar{width:220px}.main-content{margin-left:220px;padding:0 22px 45px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;width:260px}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0;padding:0 15px 35px}
+  .mobile-menu{display:block;margin-right:12px}
+  .topbar{justify-content:flex-start;gap:10px;height:80px}
+  .topbar-date{margin-left:auto;font-size:9px}
+  .hero-panel{padding:23px}.hero-panel h1{font-size:23px}.hero-stamp{font-size:9px}
+  .content-grid,.profile-layout{grid-template-columns:1fr}
+  .cards-grid,.gallery-grid{grid-template-columns:1fr 1fr}
+  .quiz-answers{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stat-card{padding:13px}.stat-card strong{font-size:18px}
+  .gallery-grid,.cards-grid{grid-template-columns:1fr}
+  .auth-card{padding:25px}
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#922f2d">
+  <meta name="description" content="SYSTEM PRL 1970–1989 — aplikacja historyczna">
+  <title>SYSTEM PRL 1970–1989</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand-mark">PRL</div>
+    <p class="eyebrow">SYSTEM HISTORYCZNY • 1970–1989</p>
+    <h1>SYSTEM PRL</h1>
+    <p class="auth-intro">Historyczny system obywatelski. Utwórz konto lub zaloguj się.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">Logowanie</button>
+      <button class="auth-tab" data-auth-tab="register">Nowe konto</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Pseudonim</label>
+      <input id="loginName" required autocomplete="username" placeholder="Wpisz pseudonim">
+      <label>Hasło</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Wpisz hasło">
+      <button class="primary-btn" type="submit">ZALOGUJ SIĘ</button>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden">
+      <label>Pseudonim</label>
+      <input id="registerName" required minlength="3" maxlength="20" placeholder="Wybierz pseudonim">
+      <label>Hasło testowe</label>
+      <input id="registerPassword" type="password" required minlength="4" placeholder="Utwórz hasło">
+      <label>Wybierz jednostkę</label>
+      <select id="registerUnit" required>
+        <option value="Obywatel">Obywatel</option>
+        <option value="MO">Milicja Obywatelska (MO)</option>
+        <option value="ZOMO">ZOMO</option>
+        <option value="LWP">Ludowe Wojsko Polskie</option>
+        <option value="PKP">PKP</option>
+        <option value="Straż Pożarna">Straż Pożarna</option>
+        <option value="WOP">WOP</option>
+        <option value="Administracja">Administracja państwowa</option>
+      </select>
+      <button class="primary-btn" type="submit">UTWÓRZ KONTO</button>
+    </form>
+    <p id="authMessage" class="message"></p>
+    <p class="auth-note">Wersja edukacyjna. Konto jest zapisywane tylko w tej przeglądarce.</p>
+  </div>
+</div>
+
+<div id="mainApp" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">PRL</div>
+      <div><strong>SYSTEM PRL</strong><small>1970–1989</small></div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebarAvatar">O</div>
+      <div><strong id="sidebarName">Obywatel</strong><small id="sidebarUnit">Obywatel</small></div>
+    </div>
+
+    <p class="nav-label">PANEL GŁÓWNY</p>
+    <button class="nav-link active" data-go="dashboard">⌂ <span>Pulpit</span></button>
+    <button class="nav-link" data-go="profile">▣ <span>Mój profil</span></button>
+    <button class="nav-link" data-go="personnel">♙ <span>Personel</span></button>
+
+    <p class="nav-label">STRUKTURA SYSTEMU</p>
+    <button class="nav-link" data-go="units">▦ <span>Jednostki</span></button>
+    <button class="nav-link" data-go="ranks">★ <span>Rangi</span></button>
+    <button class="nav-link" data-go="achievements">◆ <span>Osiągnięcia</span></button>
+
+    <p class="nav-label">ARCHIWUM I HISTORIA</p>
+    <button class="nav-link" data-go="history">◷ <span>Historia PRL</span></button>
+    <button class="nav-link" data-go="gallery">▧ <span>Galeria postaci</span></button>
+    <button class="nav-link" data-go="works">▤ <span>Prace i opracowania</span></button>
+    <button class="nav-link" data-go="archive">▣ <span>Archiwum ZOMO</span></button>
+
+    <div class="sidebar-bottom">
+      <button id="logoutBtn" class="logout-btn">Wyloguj się ↗</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button id="mobileMenuBtn" class="mobile-menu">☰</button>
+      <div>
+        <p class="eyebrow">CENTRUM INFORMACYJNE</p>
+        <h2 id="pageHeading">Pulpit</h2>
+      </div>
+      <div class="topbar-date" id="currentDate"></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="hero-panel">
+        <div>
+          <p class="eyebrow">SYSTEM OBYWATELSKI / 1970–1989</p>
+          <h1>Witaj w systemie.</h1>
+          <p>Twoje centrum informacji, historii i aktywności.</p>
+        </div>
+        <div class="hero-stamp">ARCHIWUM<br>PRL</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>PUNKTY</span><strong id="dashPoints">0</strong><small>Twój dorobek</small></article>
+        <article class="stat-card"><span>RANGA</span><strong id="dashRank">Obywatel</strong><small>Aktualny stopień</small></article>
+        <article class="stat-card"><span>JEDNOSTKA</span><strong id="dashUnit">Obywatel</strong><small>Przynależność</small></article>
+        <article class="stat-card"><span>OSIĄGNIĘCIA</span><strong id="dashAchievements">0</strong><small>Odblokowane</small></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">KARTA OBYWATELA</p><h3>Informacje o koncie</h3></div></div>
+          <div class="data-list">
+            <div><span>Identyfikator</span><strong id="dashId">—</strong></div>
+            <div><span>Pseudonim</span><strong id="dashName">—</strong></div>
+            <div><span>Data utworzenia</span><strong id="dashCreated">—</strong></div>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">AKTUALNOŚCI</p>
+          <h3>Wiedza o PRL</h3>
+          <p class="muted">Poznaj najważniejsze wydarzenia lat 1970–1989, osoby związane z historią Polski i materiały archiwalne.</p>
+          <button class="outline-btn" data-go="history">Otwórz chronologię →</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="section-intro"><p class="eyebrow">DANE UŻYTKOWNIKA</p><h2>Mój profil</h2><p>Zarządzaj swoim kontem i sprawdzaj postępy.</p></div>
+      <div class="profile-layout">
+        <article class="panel profile-card">
+          <div class="avatar big" id="profileAvatar">O</div>
+          <h2 id="profileName">Obywatel</h2>
+          <p id="profileRank" class="rank-label">Obywatel</p>
+          <p id="profileUnit" class="muted">Obywatel</p>
+          <div class="data-list">
+            <div><span>ID</span><strong id="profileId">—</strong></div>
+            <div><span>Utworzono</span><strong id="profileCreated">—</strong></div>
+            <div><span>Punkty</span><strong id="profilePoints">0</strong></div>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">USTAWIENIA KONTA</p><h3>Edytuj pseudonim</h3>
+          <form id="profileForm">
+            <label>Nowy pseudonim</label>
+            <input id="editNickname" minlength="3" maxlength="20" required>
+            <button class="primary-btn" type="submit">ZAPISZ ZMIANY</button>
+          </form>
+          <div class="progress-area">
+            <div class="progress-head"><span>Postęp do kolejnej rangi</span><strong id="profileProgressText">0%</strong></div>
+            <div class="progress-track"><div id="profileProgress"></div></div>
+            <p id="nextRankText" class="muted"></p>
+          </div>
+          <button id="deleteAccountBtn" class="danger-btn">Usuń konto z tej przeglądarki</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-personnel">
+      <div class="section-intro"><p class="eyebrow">REJESTR SYSTEMU</p><h2>Personel</h2><p>Lista kont utworzonych na tym urządzeniu.</p></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Pseudonim</th><th>Jednostka</th><th>Ranga</th><th>Punkty</th></tr></thead><tbody id="personnelTable"></tbody></table></div><p id="personnelCount" class="muted"></p></article>
+    </section>
+
+    <section class="page" id="page-units">
+      <div class="section-intro"><p class="eyebrow">STRUKTURA ORGANIZACYJNA</p><h2>Jednostki</h2><p>Podstawowe instytucje i formacje PRL.</p></div>
+      <div id="unitsGrid" class="cards-grid"></div>
+    </section>
+
+    <section class="page" id="page-ranks">
+      <div class="section-intro"><p class="eyebrow">SYSTEM STOPNI</p><h2>Rangi</h2><p>Poziomy w systemie zależą od zdobytych punktów.</p></div>
+      <article class="panel">
+        <label>Wybierz jednostkę</label>
+        <select id="rankUnitSelect">
+          <option>Obywatel</option><option>MO</option><option>ZOMO</option><option>LWP</option><option>PKP</option><option>Straż Pożarna</option><option>WOP</option><option>Administracja</option>
+        </select>
+        <div id="rankList" class="rank-list"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="section-intro"><p class="eyebrow">KALENDARIUM</p><h2>Historia PRL</h2><p>Najważniejsze wydarzenia w Polsce w latach 1970–1989.</p></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section class="page" id="page-gallery">
+      <div class="section-intro"><p class="eyebrow">LUDZIE I HISTORIA</p><h2>Galeria postaci</h2><p>Poznaj osoby, które odegrały ważną rolę w historii Polski XX wieku.</p></div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <article class="panel quiz-panel">
+        <p class="eyebrow">SPRAWDŹ SWOJĄ WIEDZĘ</p>
+        <h3>Quiz: rozpoznaj postać</h3>
+        <p id="quizQuestion">Wybierz poprawną odpowiedź.</p>
+        <div id="quizAnswers" class="quiz-answers"></div>
+        <p id="quizFeedback" class="quiz-feedback"></p>
+        <button id="nextQuizBtn" class="primary-btn">NASTĘPNE PYTANIE</button>
+      </article>
+    </section>
+
+    <section class="page" id="page-works">
+      <div class="section-intro"><p class="eyebrow">BAZA WIEDZY</p><h2>Prace i opracowania</h2><p>Materiały edukacyjne i własne notatki użytkowników.</p></div>
+      <div id="worksGrid" class="cards-grid"></div>
+      <article class="panel">
+        <p class="eyebrow">DODAJ MATERIAŁ</p><h3>Nowe opracowanie</h3>
+        <form id="addWorkForm">
+          <label>Tytuł</label><input id="workTitle" required maxlength="80">
+          <label>Kategoria</label><select id="workCategory"><option>Historia</option><option>Postacie</option><option>Jednostki</option><option>Stan wojenny</option><option>Inne</option></select>
+          <label>Opis</label><textarea id="workDescription" required maxlength="600" rows="4"></textarea>
+          <label>Źródło (opcjonalnie)</label><input id="workSource" placeholder="Adres strony lub nazwa publikacji">
+          <button class="primary-btn" type="submit">DODAJ OPRACOWANIE (+10 PKT)</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="page" id="page-archive">
+      <div class="section-intro"><p class="eyebrow">DOKUMENTY I FOTOGRAFIE</p><h2>Archiwum ZOMO</h2><p>Materiały o historii formacji i wydarzeniach okresu PRL.</p></div>
+      <div id="archiveGrid" class="cards-grid"></div>
+      <article class="panel archive-note">
+        <p class="eyebrow">KARTA HISTORYCZNA</p><h3>Czym było ZOMO?</h3>
+        <p>Zmotoryzowane Odwody Milicji Obywatelskiej były specjalnymi oddziałami Milicji Obywatelskiej. W PRL wykorzystywano je między innymi do tłumienia demonstracji i strajków. Działania ZOMO wiązały się z represjami wobec społeczeństwa, szczególnie podczas protestów i stanu wojennego.</p>
+        <p class="muted">Materiały w tej zakładce mają charakter edukacyjny i dokumentacyjny.</p>
+      </article>
+    </section>
+
+    <section class="page" id="page-achievements">
+      <div class="section-intro"><p class="eyebrow">POSTĘPY UŻYTKOWNIKA</p><h2>Osiągnięcia</h2><p>Odblokowuj wyróżnienia za aktywność w systemie.</p></div>
+      <article class="panel"><div class="achievement-summary"><strong id="achievementUnlocked">0</strong><span>odblokowanych osiągnięć</span><strong id="achievementRemaining">0</strong><span>pozostałych</span></div><div id="achievementsGrid" class="cards-grid"></div></article>
+    </section>
+  </main>
+</div>
+
+<div id="detailModal" class="modal hidden">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-box"><button class="modal-close" data-close-modal>×</button><div id="modalContent"></div></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="script.js" defer></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
+
+</body>
+</html>
